@@ -1,0 +1,25 @@
+# An enchantment that only uses options of the file, with no triggers.
+name: "Soulbound"
+description:
+  - "<gray>The item stays with you"
+  - "<gray>when you die, once."
+rarity: legendary
+# 'special' comes from types.yml: one per item, and the grindstone cannot remove it.
+type: special
+max-level: 1
+supported-items: [ "#minecraft:enchantable/durability" ]
+slots: [ any ]
+# Kept on death. 'cost: all' removes the enchantment when it saves the item.
+soulbound:
+  chance: 100
+  cost: all
+# Its books look like an echo shard and stack up to 16.
+book:
+  item:
+    material: ECHO_SHARD
+    name: "<gold>Soulbound Scroll"
+    lore:
+      - "<gray>Drop it on an item in your"
+      - "<gray>inventory to bind it to your soul."
+  stackable: true
+  max-stack: 16

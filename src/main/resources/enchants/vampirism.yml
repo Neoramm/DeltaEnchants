@@ -1,0 +1,19 @@
+name: "Vampirism"
+description:
+  - "<gray>Restores health based on the"
+  - "<gray>damage you deal to enemies."
+rarity: epic
+max-level: 5
+supported-items: [ "#minecraft:swords", "#minecraft:axes" ]
+slots: [ mainhand ]
+incompatible: [ "seismic-slam" ]
+triggers:
+  drain:
+    on: attack
+    if:
+      - "{damage} > 1"
+    do:
+      - heal:
+          amount: "min({damage} * 0.04 * {level}, 4)"
+          entity: "{player}"
+      - particle: HEART 2 0.3

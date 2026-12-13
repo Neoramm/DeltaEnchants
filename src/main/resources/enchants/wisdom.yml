@@ -1,0 +1,16 @@
+name: "Wisdom"
+description:
+  - "<gray>Mined blocks drop"
+  - "<gray>more experience."
+rarity: uncommon
+max-level: 3
+supported-items: [ "#minecraft:enchantable/mining" ]
+slots: [ mainhand ]
+incompatible: [ "minecraft:silk_touch" ]
+triggers:
+  experience:
+    on: block-break
+    if:
+      - "{exp} > 0"
+    do:
+      - set-exp: "{exp} * (1 + 0.5 * {level})"

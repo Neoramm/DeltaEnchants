@@ -1,0 +1,39 @@
+# ======================================================================
+#  MetaEnchants - kits (/metaenchants kit)
+#
+#  The character with "content: kits" is where the kits of the kits/
+#  folder appear, each with its icon. Clicking a kit claims it.
+#
+#  "kit-lore" is added under the icon of every kit:
+#    %kit%   its name
+#    %time%  time left to claim it again, or ready / locked
+#    %value% the time between claims
+# ======================================================================
+
+title: "<dark_green>Kits"
+order: reading
+
+layout:
+  - "#########"
+  - "#KKKKKKK#"
+  - "####X####"
+
+icons:
+  K:
+    content: kits
+  "#":
+    item:
+      material: GREEN_STAINED_GLASS_PANE
+      name: " "
+      hide-tooltip: true
+  X:
+    action: close
+    item:
+      material: BARRIER
+      name: "<red>Close"
+
+kit-lore:
+  - ""
+  - "<gray>Every <white>%value%"
+  - "<gray>Status: %time%"
+  - "<yellow>Click to claim"

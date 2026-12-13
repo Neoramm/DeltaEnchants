@@ -1,0 +1,14 @@
+# Changes to vanilla enchantments.
+#   Need a restart:  name, max-level, weight, anvil-cost
+#   Reload with /metaenchants reload:  description, type, removable, applies-to
+#
+# Example:
+# enchantments:
+#   sharpness:
+#     max-level: 6
+#     description:
+#       - "<gray>Extra damage against everything."
+#     type: normal
+#   mending:
+#     removable: false
+enchantments: { }

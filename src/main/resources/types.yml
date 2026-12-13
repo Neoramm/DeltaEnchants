@@ -1,0 +1,18 @@
+# Enchantment types. Every enchantment has one ('type' in its file; the first type
+# here is the default). Vanilla enchantments can get one in vanilla.yml.
+#   name: how the type is called in messages and tooltips (MiniMessage)
+#   limit: most enchantments of this type one item can have (0 = no limit)
+#   grindstone: whether the grindstone can remove enchantments of this type
+#   high-level-bias: from 0 to 1; the enchanting table gives lower levels of this type
+#                    more often (0 = vanilla, 0.5 = each level above I has a 50% chance to go down one)
+types:
+  normal:
+    name: "<gray>Normal"
+    limit: 0
+    grindstone: true
+    high-level-bias: 0
+  special:
+    name: "<light_purple>Special"
+    limit: 1
+    grindstone: false
+    high-level-bias: 0.5

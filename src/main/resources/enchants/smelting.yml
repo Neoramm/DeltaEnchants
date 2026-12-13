@@ -1,0 +1,14 @@
+name: "Smelting"
+description:
+  - "<gray>Ores drop their smelted"
+  - "<gray>ingot when mined."
+rarity: rare
+max-level: 1
+supported-items: [ "#minecraft:pickaxes" ]
+slots: [ mainhand ]
+incompatible: [ "minecraft:silk_touch" ]
+triggers:
+  furnace:
+    on: passive
+    do:
+      - autosmelt

@@ -1,0 +1,20 @@
+name: "Lacerate"
+description:
+  - "<gray>Chance to make the enemy"
+  - "<gray>bleed for a few seconds."
+rarity: rare
+max-level: 3
+supported-items: [ "#minecraft:axes" ]
+slots: [ mainhand ]
+triggers:
+  wound:
+    on: attack
+    if:
+      - chance: "{level} * 6%"
+    do:
+      - bleed:
+          times: "2 + {level}"
+          damage: 1
+          interval: 10t
+      - particle: DAMAGE_INDICATOR 6 0.3
+    cooldown: 4s

@@ -1,0 +1,30 @@
+# Each file in this folder is an enchantment: its id is the file name (metaenchants:seismic-slam).
+# Registration data (levels, weights, items, slots, incompatibilities and obtain channels) applies on
+# restart; the description, icon and triggers reload with /metaenchants reload.
+name: "Seismic Slam"
+description:
+  - "<gray>Chance to launch the enemy"
+  - "<gray>into the air with extra damage."
+rarity: rare
+max-level: 3
+# Items accepting the enchantment: item ids or tags (#); validated on startup.
+supported-items: [ "#minecraft:enchantable/sharp_weapon", "#minecraft:enchantable/mace" ]
+# Slots where the enchantment is active: any, mainhand, offhand, hand, feet, legs, chest, head, armor, body.
+slots: [ mainhand ]
+# Incompatible enchantments: ids, MetaEnchants ids without namespace, or tags (#).
+incompatible: [ "minecraft:knockback", "vampirism" ]
+display-item: MACE
+triggers:
+  quake:
+    on: attack
+    vars:
+      force: "0.35 + {level} * 0.15"
+    if:
+      - chance: "{level} * 8%"
+    do:
+      - velocity: { y: "{force}" }
+      - set-damage: "{damage} + {level}"
+      - particle: EXPLOSION 1 0.1
+      - sound: ENTITY_GENERIC_EXPLODE 0.6 1.4
+      - actionbar: "<aqua>Seismic Slam!"
+    cooldown: 3s

@@ -1,0 +1,19 @@
+name: "Retribution"
+description:
+  - "<gray>Chance to return part of"
+  - "<gray>the damage to the attacker."
+rarity: rare
+max-level: 3
+supported-items: [ "#minecraft:enchantable/chest_armor" ]
+slots: [ chest ]
+incompatible: [ "minecraft:thorns", "frost" ]
+triggers:
+  reflect:
+    on: defend
+    if:
+      - chance: "{level} * 10%"
+    do:
+      - damage:
+          amount: "{damage} * 0.15 * {level}"
+          entity: "{target}"
+      - particle: ENCHANTED_HIT 8 0.4

@@ -1,0 +1,29 @@
+# A custom weapon is a set with a single piece held in the hand.
+name: "<dark_red>Reaper Scythe"
+equipped: "<dark_red>The scythe hungers."
+
+pieces:
+  scythe:
+    slot: hand
+    item:
+      material: NETHERITE_HOE
+      name: "<dark_red>Reaper Scythe"
+      lore:
+        - "<gray>Hits harder against players"
+        - "<gray>and heals you on kills."
+      enchantments:
+        sharpness: 5
+
+triggers:
+  reap:
+    on: attack
+    if:
+      - entity: [ PLAYER ]
+    do:
+      - set-damage: "{damage} * 1.2"
+  feast:
+    on: kill
+    do:
+      - heal:
+          amount: 4
+          entity: "{player}"

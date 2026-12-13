@@ -1,0 +1,70 @@
+# ======================================================================
+#  MetaEnchants - the Enchanter (/metaenchants enchanter)
+#
+#  A shop. The character with "content: offers" is where the offers
+#  appear, in the order of the "offers" list below.
+#
+#  Each offer:
+#    item:   the icon in the menu (same format as any item)
+#    give:   what the player gets: metaenchants:random-book/<rarity>,
+#            metaenchants:book/<enchantment>/<level>, metaenchants:item/<id>,
+#            metaenchants:set/<set>/<piece>, a material, or an item of
+#            another plugin like oraxen:my_item
+#    amount: how many (1 by default)
+#    price:  money, levels, exp and items, like {levels: 30} or
+#            {money: 500, items: [DIAMOND 2]}
+#
+#  "offer-lore" is added under the icon of every offer; %price% is the
+#  price and %amount% how many the player gets.
+# ======================================================================
+
+title: "<dark_purple>Enchanter"
+order: reading
+
+layout:
+  - "#########"
+  - "#OOOOOOO#"
+  - "#OOOOOOO#"
+  - "####X####"
+
+icons:
+  O:
+    content: offers
+  "#":
+    item:
+      material: PURPLE_STAINED_GLASS_PANE
+      name: " "
+      hide-tooltip: true
+  X:
+    action: close
+    item:
+      material: BARRIER
+      name: "<red>Close"
+
+offer-lore:
+  - ""
+  - "<gray>Price: <white>%price%"
+  - "<yellow>Click to buy"
+
+offers:
+  - item: { material: BOOK, name: "<white>Common Book" }
+    give: "metaenchants:random-book/common"
+    price: { levels: 5 }
+  - item: { material: BOOK, name: "<green>Uncommon Book" }
+    give: "metaenchants:random-book/uncommon"
+    price: { levels: 10 }
+  - item: { material: BOOK, name: "<aqua>Rare Book", glint: true }
+    give: "metaenchants:random-book/rare"
+    price: { levels: 20 }
+  - item: { material: BOOK, name: "<light_purple>Epic Book", glint: true }
+    give: "metaenchants:random-book/epic"
+    price: { levels: 30 }
+  - item: { material: BOOK, name: "<gold>Legendary Book", glint: true }
+    give: "metaenchants:random-book/legendary"
+    price: { levels: 45 }
+  - item: { material: FIREWORK_STAR, name: "<aqua>Secret Dust" }
+    give: "metaenchants:item/secret-dust"
+    price: { exp: 500 }
+  - item: { material: MAP, name: "<white>White Scroll" }
+    give: "metaenchants:item/white-scroll"
+    price: { levels: 25 }

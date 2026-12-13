@@ -1,0 +1,13 @@
+name: "Replenish"
+description:
+  - "<gray>Fully grown crops you break"
+  - "<gray>are planted again."
+rarity: uncommon
+max-level: 1
+supported-items: [ "#minecraft:hoes" ]
+slots: [ mainhand ]
+triggers:
+  replant:
+    on: passive
+    do:
+      - replant-crops

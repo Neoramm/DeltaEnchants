@@ -1,0 +1,20 @@
+name: "Frost"
+description:
+  - "<gray>Whoever hits you is"
+  - "<gray>slowed by the cold."
+rarity: rare
+max-level: 3
+supported-items: [ "#minecraft:enchantable/chest_armor" ]
+slots: [ chest ]
+incompatible: [ "minecraft:thorns" ]
+triggers:
+  freeze:
+    on: defend
+    if:
+      - chance: "{level} * 20%"
+    do:
+      - effect:
+          type: SLOWNESS
+          duration: 3s
+          level: "{level}"
+      - particle: SNOWFLAKE 20 0.4

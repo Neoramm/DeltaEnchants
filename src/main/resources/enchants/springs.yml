@@ -1,0 +1,15 @@
+name: "Springs"
+description:
+  - "<gray>Jump higher while"
+  - "<gray>wearing the boots."
+rarity: common
+max-level: 3
+supported-items: [ "#minecraft:enchantable/foot_armor" ]
+slots: [ feet ]
+triggers:
+  jump:
+    on: passive
+    if:
+      - sneaking: false
+    do:
+      - permanent-effect: JUMP_BOOST "{level}"

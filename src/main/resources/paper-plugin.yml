@@ -1,0 +1,60 @@
+name: MetaEnchants
+version: '${version}'
+main: io.github.neoramm.metaenchants.MetaEnchantsPlugin
+bootstrapper: io.github.neoramm.metaenchants.MetaEnchantsBootstrap
+api-version: '26.2'
+folia-supported: true
+description: Custom enchantments registered in the vanilla game and built on the Trigger Engine
+authors: [ neoramm ]
+dependencies:
+  bootstrap:
+    MetaCore:
+      load: BEFORE
+      required: true
+      join-classpath: true
+  server:
+    MetaCore:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true
+permissions:
+  metaenchants.command.use:
+    description: Use /metaenchants, its menu, the list and enchantment info
+    default: true
+  metaenchants.command.admin:
+    description: Give books, random books, special items, set pieces and kits, reset kits, apply and remove enchantments, open menus for others, inspect items and reload
+    default: op
+  metaenchants.command.forceenchant:
+    description: Use /forceenchant to exceed any enchantment's max level
+    default: op
+  metaenchants.command.debug:
+    description: Use /debug to watch server and trigger engine performance
+    default: op
+  metaenchants.menu.take:
+    description: Take enchanted books from the menu
+    default: op
+  metaenchants.command.descriptions:
+    description: Turn enchantment descriptions in tooltips on or off for yourself
+    default: true
+  metaenchants.anvil.color:
+    description: Use colors when renaming items in an anvil (anvil.color-renames)
+    default: op
+  metaenchants.command.souls:
+    description: See the souls of the held item and withdraw them into a soul gem
+    default: true
+  metaenchants.command.enchanter:
+    description: Open the Enchanter shop
+    default: true
+  metaenchants.command.tinkerer:
+    description: Open the Tinkerer to trade enchanted items and books
+    default: true
+  metaenchants.command.alchemist:
+    description: Open the Alchemist to combine books and dusts
+    default: true
+  metaenchants.command.kit:
+    description: Open the kit menu and claim kits (each kit can also need metaenchants.kit.<id>)
+    default: true

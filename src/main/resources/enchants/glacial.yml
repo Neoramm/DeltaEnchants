@@ -1,0 +1,21 @@
+name: "Glacial"
+description:
+  - "<gray>Arrows may freeze"
+  - "<gray>and slow the target."
+rarity: rare
+max-level: 2
+supported-items: [ "#minecraft:enchantable/bow", "#minecraft:enchantable/crossbow" ]
+slots: [ hand ]
+incompatible: [ "storm" ]
+triggers:
+  chill:
+    on: bow-hit
+    if:
+      - chance: "{level} * 25%"
+    do:
+      - effect:
+          type: SLOWNESS
+          duration: "{level} * 2"
+          level: "{level}"
+      - freeze: "{level} * 3"
+      - particle: SNOWFLAKE 20 0.4

@@ -1,0 +1,15 @@
+name: "Curse of Burden"
+description:
+  - "<gray>Each cursed piece of armor"
+  - "<gray>makes you slower."
+rarity: curse
+max-level: 2
+curse: true
+supported-items: [ "#minecraft:enchantable/armor" ]
+slots: [ armor ]
+stack: sum
+triggers:
+  weight:
+    on: passive
+    do:
+      - attribute: movement_speed "-0.05 * {level}" multiply

@@ -1,0 +1,17 @@
+name: "Grappling"
+description:
+  - "<gray>When the hook catches the ground,"
+  - "<gray>it pulls you towards it."
+rarity: uncommon
+max-level: 3
+supported-items: [ "#minecraft:enchantable/fishing" ]
+slots: [ hand ]
+triggers:
+  pull:
+    on: hook-in-ground
+    do:
+      - pull-to-location:
+          strength: "0.6 + 0.3 * {level}"
+          jump: 0.5
+      - sound: ENTITY_FISHING_BOBBER_RETRIEVE 1 0.8
+    cooldown: 2s

@@ -1,0 +1,20 @@
+name: "Excavator"
+description:
+  - "<gray>Mines a 3x3 area at once."
+  - "<gray>Sneak to mine a single block."
+rarity: legendary
+max-level: 1
+supported-items: [ "#minecraft:pickaxes", "#minecraft:shovels" ]
+slots: [ mainhand ]
+price:
+  levels: 10
+triggers:
+  dig:
+    on: block-break
+    if:
+      - sneaking: false
+    do:
+      - mine-radius:
+          radius: 1
+          depth: 1
+          prevent-triggers: true

@@ -1,0 +1,54 @@
+# An armor set. Players get its pieces with /metaenchants giveset <player> phantom
+# or anywhere items are accepted with "metaenchants:set/phantom/<piece>".
+# The triggers run like the triggers of an enchantment, but only while at least
+# 'required' pieces are worn; {level} is the number of pieces worn.
+name: "<dark_purple>Phantom Set"
+required: 4
+equipped: "<dark_purple>You feel the strength of the Phantom set."
+unequipped: "<gray>The Phantom set bonus fades."
+
+pieces:
+  helmet:
+    slot: head
+    item:
+      material: NETHERITE_HELMET
+      name: "<dark_purple>Phantom Helmet"
+      lore:
+        - "<gray>Part of the <dark_purple>Phantom</dark_purple> set."
+        - "<gray>Full set: 10% less damage taken"
+        - "<gray>and speed."
+  chestplate:
+    slot: chest
+    item:
+      material: NETHERITE_CHESTPLATE
+      name: "<dark_purple>Phantom Chestplate"
+      lore:
+        - "<gray>Part of the <dark_purple>Phantom</dark_purple> set."
+  leggings:
+    slot: legs
+    item:
+      material: NETHERITE_LEGGINGS
+      name: "<dark_purple>Phantom Leggings"
+      lore:
+        - "<gray>Part of the <dark_purple>Phantom</dark_purple> set."
+  boots:
+    slot: feet
+    item:
+      material: NETHERITE_BOOTS
+      name: "<dark_purple>Phantom Boots"
+      lore:
+        - "<gray>Part of the <dark_purple>Phantom</dark_purple> set."
+
+triggers:
+  tough:
+    on: damaged
+    do:
+      - set-damage: "{damage} * 0.9"
+  fast:
+    on: passive
+    do:
+      - effect:
+          type: SPEED
+          duration: 3s
+          level: 1
+          particles: "false"

@@ -1,0 +1,82 @@
+# ======================================================================
+#  MetaEnchants - enchantment list (/metaenchants)
+#
+#  The chest is drawn with "layout": one line per row, 9 characters
+#  per line (1 to 6 lines). Each character is an icon from "icons" and
+#  a space leaves the gap empty.
+#
+#  The character with "content: enchants" is where the
+#  enchantments appear, in "order"; extra pages are created if they
+#  do not fit.
+#    order: reading (left to right, top to bottom), snake, columns
+#           or path (follows touching gaps)
+#
+#  Options for each icon:
+#    item:    the item (same format as MetaJobs display-items)
+#    action:  previous-page, next-page, filter (changes rarity),
+#             filter-type (changes type, from types.yml), close
+#    content: static (default) or enchants
+#
+#  In the title and items: %page% %pages% %rarity% %type% (current filters)
+#  and {player} for the player opening the menu.
+#
+#  Clicking an enchantment: opens its details (menus/enchant-info.yml).
+#  Shift + click: max-level book (metaenchants.menu.take permission).
+# ======================================================================
+
+title: "<dark_purple>Enchantments <dark_gray>(%page%/%pages%)"
+order: reading
+
+layout:
+  - "EEEEEEEEE"
+  - "EEEEEEEEE"
+  - "EEEEEEEEE"
+  - "EEEEEEEEE"
+  - "EEEEEEEEE"
+  - "<##FXT##>"
+
+icons:
+  E:
+    content: enchants
+  "#":
+    item:
+      material: PURPLE_STAINED_GLASS_PANE
+      name: " "
+      hide-tooltip: true
+  "<":
+    action: previous-page
+    item:
+      material: ARROW
+      name: "<yellow>Previous page"
+  ">":
+    action: next-page
+    item:
+      material: ARROW
+      name: "<yellow>Next page"
+  F:
+    action: filter
+    item:
+      material: NAME_TAG
+      name: "<gold>Rarity: %rarity% <gray>(click to change)"
+  T:
+    action: filter-type
+    item:
+      material: COMPARATOR
+      name: "<gold>Type: %type% <gray>(click to change)"
+  X:
+    action: close
+    item:
+      material: BARRIER
+      name: "<red>Close"
+
+# Lines appended below each enchantment's description.
+# Values: %name% %id% %rarity% %max_level% %weight% %anvil_cost% %slots%
+# %items% %incompatible% %obtain% %treasure% %curse%
+enchant-lore:
+  - ""
+  - "<gray>Rarity: %rarity%"
+  - "<gray>Max level: <white>%max_level%"
+  - "<gray>Slots: <white>%slots%"
+  - ""
+  - "<yellow>Click: view details"
+  - "<yellow>Shift + click: max-level book"

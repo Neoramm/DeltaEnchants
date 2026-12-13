@@ -1,0 +1,24 @@
+# A kit. Players claim it with /metaenchants kit starter or from /metaenchants kit.
+name: "<green>Starter Kit"
+# Time between claims: 30s, 10m, 12h, 1d, 1w or a mix like 1d12h. 0 = no wait.
+cooldown: 1d
+# true needs metaenchants.kit.starter, false lets everyone claim it,
+# or write any other permission.
+permission: false
+icon:
+  material: CHEST
+  name: "<green>Starter Kit"
+  lore:
+    - "<gray>A few books and dust to begin."
+# Item ids with an optional amount, or sections with 'give' or a full 'item'.
+items:
+  - "metaenchants:random-book/common 2"
+  - "metaenchants:random-book/rare"
+  - "metaenchants:item/magic-dust 2"
+  - "metaenchants:item/white-scroll"
+  - "BREAD 16"
+  - item:
+      material: IRON_SWORD
+      name: "<white>Starter Sword"
+      enchantments:
+        sharpness: 1

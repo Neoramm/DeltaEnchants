@@ -1,0 +1,17 @@
+name: "Swiftness"
+description:
+  - "<gray>Constant speed while"
+  - "<gray>wearing the boots."
+rarity: uncommon
+max-level: 2
+supported-items: [ "#minecraft:enchantable/foot_armor" ]
+slots: [ feet ]
+triggers:
+  run:
+    on: passive
+    do:
+      - effect:
+          type: SPEED
+          duration: 3s
+          level: "{level}"
+          particles: "false"

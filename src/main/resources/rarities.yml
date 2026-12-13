@@ -1,0 +1,65 @@
+# Enchantment rarities. Each one provides default values an enchantment may override.
+#   name: visible name (MiniMessage)        color: enchantment name color
+#   weight: relative chance on the table, chests and villagers (1-1024, vanilla uses 1, 2, 5 and 10)
+#   anvil-cost: base anvil cost        min-cost / max-cost: table level range
+#   obtain: where it appears in vanilla. Every channel accepts true, false or a chance like 50%:
+#           enchanting-table, villagers, loot, fishing, mob-equipment, traded-equipment
+#           fishing follows the final loot value unless it is written explicitly.
+#   treasure: whether it is treasure (never on the table)
+#   minimum-table-level: the enchanting table only gives it from this level cost (0 = any)
+#   book: how its books look and behave (same options as 'books' in config.yml)
+rarities:
+  common:
+    name: "Common"
+    color: "<white>"
+    weight: 10
+    anvil-cost: 1
+    min-cost: { base: 1, per-level: 10 }
+    max-cost: { base: 21, per-level: 10 }
+    obtain: { enchanting-table: true, villagers: true, loot: true, mob-equipment: true, traded-equipment: true }
+  uncommon:
+    name: "Uncommon"
+    color: "<green>"
+    weight: 5
+    anvil-cost: 2
+    min-cost: { base: 5, per-level: 9 }
+    max-cost: { base: 25, per-level: 9 }
+    obtain: { enchanting-table: true, villagers: true, loot: true, mob-equipment: true, traded-equipment: true }
+  rare:
+    name: "Rare"
+    color: "<aqua>"
+    weight: 2
+    anvil-cost: 4
+    min-cost: { base: 10, per-level: 8 }
+    max-cost: { base: 40, per-level: 8 }
+    obtain: { enchanting-table: true, villagers: true, loot: true, mob-equipment: false, traded-equipment: true }
+  epic:
+    name: "Epic"
+    color: "<light_purple>"
+    weight: 1
+    anvil-cost: 8
+    min-cost: { base: 15, per-level: 9 }
+    max-cost: { base: 65, per-level: 9 }
+    obtain: { enchanting-table: true, villagers: true, loot: true, mob-equipment: false, traded-equipment: false }
+  legendary:
+    name: "Legendary"
+    color: "<gold>"
+    weight: 1
+    anvil-cost: 8
+    min-cost: { base: 25, per-level: 25 }
+    max-cost: { base: 75, per-level: 25 }
+    treasure: true
+    obtain: { enchanting-table: false, villagers: 50%, loot: true, mob-equipment: false, traded-equipment: false }
+    book:
+      item:
+        material: ENCHANTED_BOOK
+        rarity: EPIC
+  curse:
+    name: "Curse"
+    color: "<red>"
+    weight: 1
+    anvil-cost: 8
+    min-cost: { base: 25, per-level: 0 }
+    max-cost: { base: 50, per-level: 0 }
+    treasure: true
+    obtain: { enchanting-table: false, villagers: true, loot: true, mob-equipment: false, traded-equipment: false }

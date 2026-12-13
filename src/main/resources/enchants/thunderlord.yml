@@ -1,0 +1,23 @@
+name: "Thunderlord"
+description:
+  1:
+    - "<gray>Chance to strike the enemy"
+    - "<gray>with a bolt of lightning."
+  3:
+    - "<gray>Lightning strikes more often"
+    - "<gray>and recharges faster."
+rarity: epic
+max-level: 3
+supported-items: [ "#minecraft:swords" ]
+slots: [ mainhand ]
+incompatible: [ "minecraft:fire_aspect" ]
+triggers:
+  bolt:
+    on: attack
+    if:
+      - chance: "{level} * 5%"
+    do:
+      - smite:
+          damage: "2 + {level} * 1.5"
+      - actionbar: "<yellow>Thunderlord!"
+    cooldown: "8 - {level}"

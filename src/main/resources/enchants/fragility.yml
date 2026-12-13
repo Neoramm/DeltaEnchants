@@ -1,0 +1,17 @@
+name: "Curse of Fragility"
+description:
+  - "<gray>The item wears out"
+  - "<gray>twice as fast."
+rarity: curse
+max-level: 1
+curse: true
+supported-items: [ "#minecraft:enchantable/durability" ]
+slots: [ any ]
+# equipment (default): the level comes from the player's equipment in 'slots'.
+# event-item: if the event carries an item ({item}), only that item counts; here, the one being damaged.
+activation: event-item
+triggers:
+  wear:
+    on: player-item-damage
+    do:
+      - set-damage: "{damage} * 2"

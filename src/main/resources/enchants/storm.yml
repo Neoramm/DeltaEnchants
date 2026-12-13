@@ -1,0 +1,20 @@
+name: "Storm"
+description:
+  - "<gray>Arrows may call down"
+  - "<gray>lightning onto the target."
+rarity: legendary
+max-level: 2
+supported-items: [ "#minecraft:enchantable/bow", "#minecraft:enchantable/crossbow" ]
+slots: [ hand ]
+incompatible: [ "minecraft:flame" ]
+triggers:
+  bolt:
+    on: bow-hit
+    if:
+      - chance: "{level} * 12%"
+    do:
+      - lightning:
+          effect-only: "true"
+          at: target
+      - set-damage: "{damage} + 3 * {level}"
+    cooldown: 1s

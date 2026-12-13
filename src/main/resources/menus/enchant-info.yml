@@ -1,0 +1,87 @@
+# ======================================================================
+#  MetaEnchants - enchantment details
+#  Opens when clicking the list or with /metaenchants info <id>.
+#
+#  Like menus/enchants.yml, the chest is drawn with "layout" and each
+#  character is an icon from "icons". Special contents:
+#    enchant     -> the enchantment icon with its description
+#    description -> the "item" item with the description appended
+#    levels      -> level 1, 2, 3... books placed in "order"
+#                   order ("path" follows touching gaps);
+#                   extra pages are created if they do not fit
+#  Actions: previous-page, next-page, back (returns to the list), close.
+#
+#  Values in the title and items: %name% %id% %rarity% %max_level%
+#  %weight% %anvil_cost% %slots% %items% %incompatible% %obtain%
+#  %treasure% %curse% %page% %pages% and {player}.
+#  In "level-lore" also %level%.
+#
+#  Clicking a book: you receive that book (metaenchants.menu.take permission).
+# ======================================================================
+
+title: "<dark_purple>%name% <dark_gray>(%page%/%pages%)"
+order: path
+
+layout:
+  - "#########"
+  - "##D#I#S##"
+  - "#########"
+  - "#LLLLLLL#"
+  - "#########"
+  - "B##< >##X"
+
+icons:
+  "#":
+    item:
+      material: PURPLE_STAINED_GLASS_PANE
+      name: " "
+      hide-tooltip: true
+  I:
+    content: enchant
+  D:
+    content: description
+    item:
+      material: WRITABLE_BOOK
+      name: "<gold>What it does"
+  S:
+    item:
+      material: PAPER
+      name: "<aqua>Data"
+      lore:
+        - "<gray>Rarity: %rarity%"
+        - "<gray>Max level: <white>%max_level%"
+        - "<gray>Weight: <white>%weight%"
+        - "<gray>Anvil cost: <white>%anvil_cost%"
+        - "<gray>Slots: <white>%slots%"
+        - "<gray>Items: <white>%items%"
+        - "<gray>Incompatible with: <white>%incompatible%"
+        - "<gray>Obtained in: <white>%obtain%"
+        - "<gray>Treasure: <white>%treasure%  <gray>Curse: <white>%curse%"
+  L:
+    content: levels
+  "<":
+    action: previous-page
+    item:
+      material: ARROW
+      name: "<yellow>Previous levels"
+  ">":
+    action: next-page
+    item:
+      material: ARROW
+      name: "<yellow>More levels"
+  B:
+    action: back
+    item:
+      material: OAK_DOOR
+      name: "<yellow>Back to the list"
+  X:
+    action: close
+    item:
+      material: BARRIER
+      name: "<red>Close"
+
+# Lines on each level book.
+level-lore:
+  - ""
+  - "<gray>Level <white>%level%</white> of <white>%max_level%"
+  - "<yellow>Click: receive this book"

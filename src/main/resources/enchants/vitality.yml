@@ -1,0 +1,14 @@
+name: "Vitality"
+description:
+  - "<gray>One extra heart of"
+  - "<gray>maximum health per level."
+rarity: epic
+max-level: 3
+supported-items: [ "#minecraft:enchantable/chest_armor" ]
+slots: [ chest ]
+stack: highest
+triggers:
+  hearts:
+    on: passive
+    do:
+      - attribute: max_health "2 * {level}" add

@@ -1,0 +1,155 @@
+name: "Sonic Burst"
+description:
+  - "<gray>Unleashes a catastrophic silent sonic boom"
+  - "<gray>that deals 40 damage, carves a jagged tunnel"
+  - "<gray>and blasts a burning crater where it lands."
+rarity: legendary
+max-level: 1
+supported-items: [ "minecraft:goat_horn" ]
+slots: [ mainhand ]
+display-item: GOAT_HORN
+triggers:
+  silence:
+    on: alt-click
+    if:
+      - item: GOAT_HORN
+    do:
+      - cancel
+  blast:
+    on: alt-click
+    if:
+      - item: GOAT_HORN
+    vars:
+      pitch_radians: "{player.location.pitch} * 0.017453292519943295"
+    do:
+      - sound: ENTITY_WARDEN_SONIC_BOOM 2 0.7
+      - sound: ENTITY_GENERIC_EXPLODE 1.5 0.6
+      - sound: ENTITY_LIGHTNING_BOLT_THUNDER 0.4 1.4
+      - at-location:
+          to: cursor
+          distance: 32
+          do:
+            - particle-line: SONIC_BOOM 0.25
+            - particle-line: ELECTRIC_SPARK 0.5
+            - particle: { type: SONIC_BOOM, count: 1, at: location }
+            - particle: { type: EXPLOSION_EMITTER, count: 1, at: location }
+            - particle: { type: EXPLOSION, count: 4, spread: 1.5, at: location }
+            - particle: { type: LARGE_SMOKE, count: 30, spread: 2.5, at: location }
+            - particle: { type: FLAME, count: 25, spread: 2, at: location }
+            - particle: { type: SOUL_FIRE_FLAME, count: 20, spread: 2, at: location }
+            - particle: { type: ELECTRIC_SPARK, count: 60, spread: 3, speed: 0.4, at: location }
+            - lightning: { effect-only: "true", at: location }
+            - for-blocks:
+                shape: sphere
+                radius: 4
+                limit: 2048
+                at: location
+                types: &mineable
+                  - "#mineable/pickaxe"
+                  - "#mineable/shovel"
+                  - "#mineable/axe"
+                  - "#mineable/hoe"
+                  - "#mineable/shears"
+                  - "#dirt"
+                  - "#sand"
+                  - "#terracotta"
+                  - "#wool"
+                  - "#planks"
+                  - "#logs"
+                  - "#leaves"
+                  - "#flowers"
+                  - "#crops"
+                  - "#replaceable_by_trees"
+                do:
+                  - break-block:
+                      prevent-triggers: true
+            - for-blocks:
+                shape: sphere
+                radius: 6
+                limit: 4096
+                at: location
+                types: *mineable
+                do:
+                  - when:
+                      if:
+                        - chance: 30%
+                      do:
+                        - break-block:
+                            prevent-triggers: true
+      - at-location:
+          to: eyes
+          do:
+            - particle: { type: SONIC_BOOM, count: 8, spread: 0.6, at: location }
+            - move-location:
+                forwards: 1
+                at: location
+            - for-nearby:
+                shape: beam
+                radius: 3
+                distance: 32
+                pierce-blocks: true
+                pierce-entities: true
+                limit: 64
+                at: location
+                do:
+                  - damage:
+                      amount: 40
+                      ignore-armor: true
+                  - knock-away:
+                      strength: 2.5
+            - at-location:
+                to: here
+                do:
+                  - move-location:
+                      forwards: "6 * cos({pitch_radians})"
+                      upwards: "-6 * sin({pitch_radians})"
+                      at: location
+                  - for-blocks:
+                      shape: beam
+                      radius: 3
+                      distance: 28
+                      pierce-blocks: true
+                      pierce-entities: true
+                      limit: 4096
+                      at: location
+                      types: *mineable
+                      do:
+                        - when:
+                            if:
+                              - chance: 18%
+                            do:
+                              - break-block:
+                                  prevent-triggers: true
+            - for-blocks:
+                shape: beam
+                radius: 1.5
+                distance: 32
+                pierce-blocks: true
+                pierce-entities: true
+                limit: 2048
+                at: location
+                types: *mineable
+                do:
+                  - break-block:
+                      prevent-triggers: true
+                  - when:
+                      if:
+                        - chance: 5%
+                      do:
+                        - select-block:
+                            from: block
+                            y: -1
+                        - when:
+                            if:
+                              - block: [ "#dirt", "#sand", "#terracotta", "#base_stone_overworld",
+                                         "#base_stone_nether", "#mineable/shovel" ]
+                            do:
+                              - set-block:
+                                  type: SOUL_SOIL
+                              - select-block:
+                                  from: block
+                                  y: 1
+                              - place-block:
+                                  type: SOUL_FIRE
+                                  at: block
+    cooldown: 5s

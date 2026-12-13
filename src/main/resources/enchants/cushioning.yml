@@ -1,0 +1,18 @@
+name: "Cushioning"
+description:
+  - "<gray>Reduces fall damage"
+  - "<gray>by 20% per level."
+rarity: common
+max-level: 4
+supported-items: [ "#minecraft:enchantable/foot_armor" ]
+slots: [ feet ]
+incompatible: [ "minecraft:feather_falling" ]
+# With 'stack: sum' levels from multiple pieces add up; here only the boots count.
+stack: highest
+triggers:
+  fall:
+    on: damaged
+    if:
+      - cause: FALL
+    do:
+      - set-damage: "{damage} * max(0, 1 - 0.2 * {level})"

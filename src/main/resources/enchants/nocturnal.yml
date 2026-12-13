@@ -1,0 +1,13 @@
+name: "Nocturnal"
+description:
+  - "<gray>See in the dark while"
+  - "<gray>wearing the helmet."
+rarity: uncommon
+max-level: 1
+supported-items: [ "#minecraft:enchantable/head_armor" ]
+slots: [ head ]
+triggers:
+  sight:
+    on: passive
+    do:
+      - permanent-effect: NIGHT_VISION

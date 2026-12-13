@@ -1,0 +1,255 @@
+# Special items: scrolls, dusts, trackers, soul gems, boxes and rename tags.
+# Players pick one up and click it on an item in their inventory, like a book.
+# Boxes and rename tags are used with right click instead.
+#
+# Give them with /metaenchants giveitem <players> <id> [amount] [value], or anywhere
+# an item is accepted (menus, kits, triggers) with "metaenchants:item/<id>".
+# Everything here reloads with /metaenchants reload.
+
+# false turns off every special item: they stop working and their tooltip lines go away.
+enabled: true
+
+# Lines added at the end of the tooltip of items that have a mark.
+# Remove a line to hide it. %amount% is the number stored on the item.
+display:
+  protected: "<white><bold>PROTECTED"
+  holy: "<gold><bold>HOLY"
+  slots: "<aqua>+%amount% enchantment slot(s)"
+  trackers:
+    player-kills: "<red>Player kills: <white>%amount%"
+    mob-kills: "<red>Mob kills: <white>%amount%"
+    blocks: "<yellow>Blocks broken: <white>%amount%"
+    fish: "<aqua>Fish caught: <white>%amount%"
+    souls: "<dark_aqua>Souls: <white>%amount%"
+
+# Souls are earned by items with a soul tracker, and spent by enchantments
+# with the 'souls' condition and the 'remove-souls' action.
+souls:
+  per-player-kill: 1
+  per-mob-kill: 0
+
+items:
+  # The next enchantment book that fails on this item does not break it.
+  white-scroll:
+    kind: white-scroll
+    # true: the protection is used up when it saves the item.
+    consume: true
+    item:
+      material: MAP
+      name: "<white>White Scroll"
+      lore:
+        - "<gray>Keeps an item from breaking"
+        - "<gray>when a book fails on it."
+        - ""
+        - "<dark_gray>Drag onto an item to apply."
+
+  # The item stays with the player when they die.
+  holy-white-scroll:
+    kind: holy-scroll
+    consume: true
+    item:
+      material: PAPER
+      name: "<gold>Holy White Scroll"
+      lore:
+        - "<gray>The item is kept on death,"
+        - "<gray>once."
+        - ""
+        - "<dark_gray>Drag onto an item to apply."
+
+  # Takes a random enchantment off an item and gives it back as a book.
+  black-scroll:
+    kind: black-scroll
+    # Success and destroy rates of the book it gives.
+    success: 60-100
+    destroy: 0
+    item:
+      material: INK_SAC
+      name: "<dark_gray>Black Scroll"
+      lore:
+        - "<gray>Removes a random enchantment"
+        - "<gray>and gives it as a book."
+        - ""
+        - "<dark_gray>Drag onto an item to apply."
+
+  # Adds the number of enchantments to the item name: "Sword [5]".
+  transmog-scroll:
+    kind: transmog
+    format: " <light_purple>[<aqua>%count%</aqua>]"
+    item:
+      material: PAPER
+      name: "<light_purple>Transmog Scroll"
+      lore:
+        - "<gray>Shows how many enchantments"
+        - "<gray>an item has in its name."
+
+  # Rolls the success and destroy rates of a book again.
+  randomizer:
+    kind: randomizer
+    # Leave empty for books of any rarity.
+    rarities: [ ]
+    item:
+      material: GLOWSTONE_DUST
+      name: "<yellow>Randomization Scroll"
+      lore:
+        - "<gray>Rerolls the success and destroy"
+        - "<gray>rates of a book."
+
+  # Raises the success rate of a book by its value.
+  magic-dust:
+    kind: magic-dust
+    # Each dust gets a random value in this range, shown as %value%.
+    value: 1-10
+    rarities: [ ]
+    # true also lowers the destroy rate by the same amount.
+    lower-destroy: false
+    item:
+      material: SUGAR
+      name: "<aqua>Magic Dust <gray>(+%value%%)"
+      lore:
+        - "<gray>Adds <white>%value%%</white> to the success"
+        - "<gray>rate of a book."
+
+  # A box that opens into one magic dust of a random value.
+  secret-dust:
+    kind: box
+    rewards:
+      - give: "metaenchants:item/magic-dust"
+        weight: 3
+      - give: "metaenchants:item/mystery-dust"
+        weight: 1
+    item:
+      material: FIREWORK_STAR
+      name: "<aqua>Secret Dust"
+      lore:
+        - "<gray>Right click to reveal."
+
+  # Does nothing: what a failed dust gives, and something to sell to the Tinkerer.
+  mystery-dust:
+    kind: plain
+    item:
+      material: GUNPOWDER
+      name: "<gray>Mystery Dust"
+      lore:
+        - "<dark_gray>It did not work this time."
+
+  # One more enchantment on the item than the limit allows (apply.max-enchants).
+  slot-increaser:
+    kind: slot-increaser
+    value: 1
+    # The most extra slots an item can get (0 = no limit).
+    max: 3
+    success: 100
+    applies-to: [ any ]
+    item:
+      material: ENDER_EYE
+      name: "<aqua>Orb <gray>(+%value% slot)"
+      lore:
+        - "<gray>Lets the item have one more"
+        - "<gray>enchantment."
+
+  # Trackers start counting on the item they are applied to.
+  stattrak:
+    kind: tracker
+    stat: player-kills
+    applies-to: [ "#minecraft:swords", "#minecraft:axes", "minecraft:bow", "minecraft:crossbow", "minecraft:trident", "minecraft:mace" ]
+    item:
+      material: NAME_TAG
+      name: "<red>StatTrak"
+      lore:
+        - "<gray>Counts the players killed"
+        - "<gray>with this weapon."
+
+  mobtrak:
+    kind: tracker
+    stat: mob-kills
+    applies-to: [ "#minecraft:swords", "#minecraft:axes", "minecraft:bow", "minecraft:crossbow", "minecraft:trident", "minecraft:mace" ]
+    item:
+      material: NAME_TAG
+      name: "<red>MobTrak"
+      lore:
+        - "<gray>Counts the mobs killed"
+        - "<gray>with this weapon."
+
+  blocktrak:
+    kind: tracker
+    stat: blocks
+    applies-to: [ "#minecraft:pickaxes", "#minecraft:shovels", "#minecraft:axes", "#minecraft:hoes" ]
+    item:
+      material: NAME_TAG
+      name: "<yellow>BlockTrak"
+      lore:
+        - "<gray>Counts the blocks broken"
+        - "<gray>with this tool."
+
+  fishtrak:
+    kind: tracker
+    stat: fish
+    applies-to: [ "minecraft:fishing_rod" ]
+    item:
+      material: NAME_TAG
+      name: "<aqua>FishTrak"
+      lore:
+        - "<gray>Counts the fish caught"
+        - "<gray>with this rod."
+
+  # Lets the item collect souls from kills (see 'souls' above).
+  soul-tracker:
+    kind: tracker
+    stat: souls
+    applies-to: [ "#minecraft:swords", "#minecraft:axes" ]
+    item:
+      material: NAME_TAG
+      name: "<dark_aqua>Soul Tracker"
+      lore:
+        - "<gray>The weapon collects souls"
+        - "<gray>from kills."
+
+  # Adds its value in souls to an item with a soul tracker.
+  # /metaenchants souls withdraw <amount> turns souls back into a gem.
+  soul-gem:
+    kind: soul-gem
+    value: 10
+    item:
+      material: EMERALD
+      name: "<dark_aqua>Soul Gem <gray>(%value% souls)"
+      lore:
+        - "<gray>Drag onto an item with a soul"
+        - "<gray>tracker to add the souls."
+
+  # Right click, then type the new name of the held item in chat.
+  rename-tag:
+    kind: rename-tag
+    # Let players use colors like <red> or <gradient:...> in the name.
+    colors: true
+    # Names that match any of these patterns are refused.
+    blacklist: [ ]
+    item:
+      material: NAME_TAG
+      name: "<white>Item Name Tag"
+      lore:
+        - "<gray>Right click and type a name"
+        - "<gray>for the held item."
+
+  # Boxes with a random book of a rarity.
+  common-book:
+    kind: box
+    rewards:
+      - "metaenchants:random-book/common"
+    item:
+      material: BOOK
+      name: "<white>Common Enchantment Book"
+      lore:
+        - "<gray>Right click for a random"
+        - "<gray>common enchantment."
+
+  rare-book:
+    kind: box
+    rewards:
+      - "metaenchants:random-book/rare"
+    item:
+      material: BOOK
+      glint: true
+      name: "<aqua>Rare Enchantment Book"
+      lore:
+        - "<gray>Right click for a random"
+        - "<gray>rare enchantment."

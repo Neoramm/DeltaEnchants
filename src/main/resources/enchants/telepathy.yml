@@ -1,0 +1,13 @@
+name: "Telepathy"
+description:
+  - "<gray>Mined blocks and their drops go"
+  - "<gray>straight into your inventory."
+rarity: uncommon
+max-level: 1
+supported-items: [ "#minecraft:enchantable/mining" ]
+slots: [ mainhand ]
+triggers:
+  collect:
+    on: passive
+    do:
+      - telekinesis
