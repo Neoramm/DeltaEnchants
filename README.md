@@ -52,7 +52,7 @@
 ### Requirements
 - **Paper** or **Folia** `26.2+` server
 - **Java 25**
-- **[MetaCore](libs/MetaCore-1.3.0.jar)** (required dependency)
+- **[MetaCore](https://modrinth.com/plugin/metacore-neoramm)** (required dependency)
 - **PlaceholderAPI** (optional)
 
 ### Installation
