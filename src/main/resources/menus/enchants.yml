@@ -1,5 +1,5 @@
 # ======================================================================
-#  MetaEnchants - enchantment list (/metaenchants)
+#  DeltaEnchants - enchantment list (/deltaenchants)
 #
 #  The chest is drawn with "layout": one line per row, 9 characters
 #  per line (1 to 6 lines). Each character is an icon from "icons" and
@@ -21,7 +21,7 @@
 #  and {player} for the player opening the menu.
 #
 #  Clicking an enchantment: opens its details (menus/enchant-info.yml).
-#  Shift + click: max-level book (metaenchants.menu.take permission).
+#  Shift + click: max-level book (deltaenchants.menu.take permission).
 # ======================================================================
 
 title: "<dark_purple>Enchantments <dark_gray>(%page%/%pages%)"

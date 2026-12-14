@@ -61,7 +61,7 @@ tasks.processResources {
 }
 
 tasks.jar {
-    archiveBaseName.set("MetaEnchants")
+    archiveBaseName.set("DeltaEnchants")
 }
 
 tasks.test {

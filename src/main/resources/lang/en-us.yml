@@ -1,11 +1,11 @@
-# English messages of MetaEnchants. Choose the language with 'language' in config.yml.
+# English messages of DeltaEnchants. Choose the language with 'language' in config.yml.
 # Any message can also be changed in config.yml under 'messages:', which wins over this file.
 # Values in %percent% signs are filled in by the plugin; PlaceholderAPI placeholders also work.
 
 messages:
-  prefix: "<dark_purple>[MetaEnchants]</dark_purple> "
+  prefix: "<dark_purple>[DeltaEnchants]</dark_purple> "
   players-only: "<red>Only a player can use this."
-  unknown-enchant: "<red>%name% is not a MetaEnchants enchantment."
+  unknown-enchant: "<red>%name% is not a DeltaEnchants enchantment."
   unknown-rarity: "<red>The rarity %rarity% does not exist."
   list-header: "<gray>There are <white>%count%</white> registered enchantments:"
   list-entry: "<dark_gray>- </dark_gray>%name% <dark_gray>(%rarity%<dark_gray>, max <white>%max_level%</white>)"
@@ -17,7 +17,7 @@ messages:
   remove-success: "<green>Removed %name% <green>from <white>%count%</white> item(s)."
   remove-missing: "<yellow>No held item had %name%<yellow>."
   item-empty: "<red>Hold an item in your main hand."
-  inspect-empty: "<yellow>The item in your hand has no MetaEnchants enchantments."
+  inspect-empty: "<yellow>The item in your hand has no DeltaEnchants enchantments."
   inspect-header: "<gray>Enchantments in your hand (<white>%count%</white>), tracked items: <white>%tracked%"
   inspect-entry: "<dark_gray>- </dark_gray>%name% <dark_gray>(level <white>%level%</white>, max <white>%max_level%</white>)"
   reload-started: "<gray>Reloading in the background..."

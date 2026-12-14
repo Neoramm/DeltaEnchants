@@ -1,6 +1,6 @@
 # Changes to vanilla enchantments.
 #   Need a restart:  name, max-level, weight, anvil-cost
-#   Reload with /metaenchants reload:  description, type, removable, applies-to
+#   Reload with /deltaenchants reload:  description, type, removable, applies-to
 #
 # Example:
 # enchantments:

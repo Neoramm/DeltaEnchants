@@ -1,11 +1,11 @@
-# Mensajes de MetaEnchants en español. Se elige el idioma con 'language' en config.yml.
+# Mensajes de DeltaEnchants en español. Se elige el idioma con 'language' en config.yml.
 # Cualquier mensaje también se puede cambiar en config.yml dentro de 'messages:', que tiene prioridad sobre este archivo.
 # Los valores entre %porcentajes% los rellena el plugin; los placeholders de PlaceholderAPI también funcionan.
 
 messages:
-  prefix: "<dark_purple>[MetaEnchants]</dark_purple> "
+  prefix: "<dark_purple>[DeltaEnchants]</dark_purple> "
   players-only: "<red>Solo un jugador puede usar esto."
-  unknown-enchant: "<red>%name% no es un encantamiento de MetaEnchants."
+  unknown-enchant: "<red>%name% no es un encantamiento de DeltaEnchants."
   unknown-rarity: "<red>La rareza %rarity% no existe."
   list-header: "<gray>Hay <white>%count%</white> encantamientos registrados:"
   list-entry: "<dark_gray>- </dark_gray>%name% <dark_gray>(%rarity%<dark_gray>, máx. <white>%max_level%</white>)"
@@ -17,7 +17,7 @@ messages:
   remove-success: "<green>Se quitó %name% <green>de <white>%count%</white> objeto(s)."
   remove-missing: "<yellow>Ningún objeto en la mano tenía %name%<yellow>."
   item-empty: "<red>Sostén un objeto en la mano principal."
-  inspect-empty: "<yellow>El objeto de tu mano no tiene encantamientos de MetaEnchants."
+  inspect-empty: "<yellow>El objeto de tu mano no tiene encantamientos de DeltaEnchants."
   inspect-header: "<gray>Encantamientos en tu mano (<white>%count%</white>), objetos seguidos: <white>%tracked%"
   inspect-entry: "<dark_gray>- </dark_gray>%name% <dark_gray>(nivel <white>%level%</white>, máx. <white>%max_level%</white>)"
   reload-started: "<gray>Recargando en segundo plano..."

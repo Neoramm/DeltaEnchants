@@ -1,6 +1,6 @@
-# Each file in this folder is an enchantment: its id is the file name (metaenchants:seismic-slam).
+# Each file in this folder is an enchantment: its id is the file name (deltaenchants:seismic-slam).
 # Registration data (levels, weights, items, slots, incompatibilities and obtain channels) applies on
-# restart; the description, icon and triggers reload with /metaenchants reload.
+# restart; the description, icon and triggers reload with /deltaenchants reload.
 name: "Seismic Slam"
 description:
   - "<gray>Chance to launch the enemy"
@@ -11,7 +11,7 @@ max-level: 3
 supported-items: [ "#minecraft:enchantable/sharp_weapon", "#minecraft:enchantable/mace" ]
 # Slots where the enchantment is active: any, mainhand, offhand, hand, feet, legs, chest, head, armor, body.
 slots: [ mainhand ]
-# Incompatible enchantments: ids, MetaEnchants ids without namespace, or tags (#).
+# Incompatible enchantments: ids, DeltaEnchants ids without namespace, or tags (#).
 incompatible: [ "minecraft:knockback", "vampirism" ]
 display-item: MACE
 triggers:

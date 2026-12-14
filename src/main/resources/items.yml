@@ -2,9 +2,9 @@
 # Players pick one up and click it on an item in their inventory, like a book.
 # Boxes and rename tags are used with right click instead.
 #
-# Give them with /metaenchants giveitem <players> <id> [amount] [value], or anywhere
-# an item is accepted (menus, kits, triggers) with "metaenchants:item/<id>".
-# Everything here reloads with /metaenchants reload.
+# Give them with /deltaenchants giveitem <players> <id> [amount] [value], or anywhere
+# an item is accepted (menus, kits, triggers) with "deltaenchants:item/<id>".
+# Everything here reloads with /deltaenchants reload.
 
 # false turns off every special item: they stop working and their tooltip lines go away.
 enabled: true
@@ -113,9 +113,9 @@ items:
   secret-dust:
     kind: box
     rewards:
-      - give: "metaenchants:item/magic-dust"
+      - give: "deltaenchants:item/magic-dust"
         weight: 3
-      - give: "metaenchants:item/mystery-dust"
+      - give: "deltaenchants:item/mystery-dust"
         weight: 1
     item:
       material: FIREWORK_STAR
@@ -205,7 +205,7 @@ items:
         - "<gray>from kills."
 
   # Adds its value in souls to an item with a soul tracker.
-  # /metaenchants souls withdraw <amount> turns souls back into a gem.
+  # /deltaenchants souls withdraw <amount> turns souls back into a gem.
   soul-gem:
     kind: soul-gem
     value: 10
@@ -234,7 +234,7 @@ items:
   common-book:
     kind: box
     rewards:
-      - "metaenchants:random-book/common"
+      - "deltaenchants:random-book/common"
     item:
       material: BOOK
       name: "<white>Common Enchantment Book"
@@ -245,7 +245,7 @@ items:
   rare-book:
     kind: box
     rewards:
-      - "metaenchants:random-book/rare"
+      - "deltaenchants:random-book/rare"
     item:
       material: BOOK
       glint: true

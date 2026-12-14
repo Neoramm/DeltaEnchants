@@ -1,6 +1,6 @@
 # ======================================================================
-#  MetaEnchants - enchantment details
-#  Opens when clicking the list or with /metaenchants info <id>.
+#  DeltaEnchants - enchantment details
+#  Opens when clicking the list or with /deltaenchants info <id>.
 #
 #  Like menus/enchants.yml, the chest is drawn with "layout" and each
 #  character is an icon from "icons". Special contents:
@@ -16,7 +16,7 @@
 #  %treasure% %curse% %page% %pages% and {player}.
 #  In "level-lore" also %level%.
 #
-#  Clicking a book: you receive that book (metaenchants.menu.take permission).
+#  Clicking a book: you receive that book (deltaenchants.menu.take permission).
 # ======================================================================
 
 title: "<dark_purple>%name% <dark_gray>(%page%/%pages%)"

@@ -1,14 +1,14 @@
 # ======================================================================
-#  MetaEnchants - the Enchanter (/metaenchants enchanter)
+#  DeltaEnchants - the Enchanter (/deltaenchants enchanter)
 #
 #  A shop. The character with "content: offers" is where the offers
 #  appear, in the order of the "offers" list below.
 #
 #  Each offer:
 #    item:   the icon in the menu (same format as any item)
-#    give:   what the player gets: metaenchants:random-book/<rarity>,
-#            metaenchants:book/<enchantment>/<level>, metaenchants:item/<id>,
-#            metaenchants:set/<set>/<piece>, a material, or an item of
+#    give:   what the player gets: deltaenchants:random-book/<rarity>,
+#            deltaenchants:book/<enchantment>/<level>, deltaenchants:item/<id>,
+#            deltaenchants:set/<set>/<piece>, a material, or an item of
 #            another plugin like oraxen:my_item
 #    amount: how many (1 by default)
 #    price:  money, levels, exp and items, like {levels: 30} or
@@ -48,23 +48,23 @@ offer-lore:
 
 offers:
   - item: { material: BOOK, name: "<white>Common Book" }
-    give: "metaenchants:random-book/common"
+    give: "deltaenchants:random-book/common"
     price: { levels: 5 }
   - item: { material: BOOK, name: "<green>Uncommon Book" }
-    give: "metaenchants:random-book/uncommon"
+    give: "deltaenchants:random-book/uncommon"
     price: { levels: 10 }
   - item: { material: BOOK, name: "<aqua>Rare Book", glint: true }
-    give: "metaenchants:random-book/rare"
+    give: "deltaenchants:random-book/rare"
     price: { levels: 20 }
   - item: { material: BOOK, name: "<light_purple>Epic Book", glint: true }
-    give: "metaenchants:random-book/epic"
+    give: "deltaenchants:random-book/epic"
     price: { levels: 30 }
   - item: { material: BOOK, name: "<gold>Legendary Book", glint: true }
-    give: "metaenchants:random-book/legendary"
+    give: "deltaenchants:random-book/legendary"
     price: { levels: 45 }
   - item: { material: FIREWORK_STAR, name: "<aqua>Secret Dust" }
-    give: "metaenchants:item/secret-dust"
+    give: "deltaenchants:item/secret-dust"
     price: { exp: 500 }
   - item: { material: MAP, name: "<white>White Scroll" }
-    give: "metaenchants:item/white-scroll"
+    give: "deltaenchants:item/white-scroll"
     price: { levels: 25 }

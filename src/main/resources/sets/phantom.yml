@@ -1,5 +1,5 @@
-# An armor set. Players get its pieces with /metaenchants giveset <player> phantom
-# or anywhere items are accepted with "metaenchants:set/phantom/<piece>".
+# An armor set. Players get its pieces with /deltaenchants giveset <player> phantom
+# or anywhere items are accepted with "deltaenchants:set/phantom/<piece>".
 # The triggers run like the triggers of an enchantment, but only while at least
 # 'required' pieces are worn; {level} is the number of pieces worn.
 name: "<dark_purple>Phantom Set"

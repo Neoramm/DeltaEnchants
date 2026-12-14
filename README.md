@@ -1,4 +1,4 @@
-# MetaEnchants
+# DeltaEnchants
 
 ![Paper](https://img.shields.io/badge/Paper-26.2+-blue)
 ![Folia](https://img.shields.io/badge/Folia-Supported-brightgreen)
@@ -8,7 +8,7 @@
 
 > **[Leer en español](readme/README.md)**
 
-**MetaEnchants** is a custom enchantments plugin for **Paper / Folia** that natively registers enchantments into the vanilla game registry and executes their behavior using **MetaCore** and the **Trigger Engine**.
+**DeltaEnchants** is a custom enchantments plugin for **Paper / Folia** that natively registers enchantments into the vanilla game registry and executes their behavior using **MetaCore** and the **Trigger Engine**.
 
 ---
 
@@ -22,7 +22,7 @@
 
 ### Interactive menus
 
-| Enchantments catalog (`/metaenchants`) | Alchemist (`/metaenchants alchemist`) | Tinkerer (`/metaenchants tinkerer`) |
+| Enchantments catalog (`/deltaenchants`) | Alchemist (`/deltaenchants alchemist`) | Tinkerer (`/deltaenchants tinkerer`) |
 | :---: | :---: | :---: |
 | ![Enchantments menu](assets/menu.png) | ![Alchemist menu](assets/alchemist.png) | ![Tinkerer menu](assets/tinkerer.png) |
 
@@ -42,8 +42,8 @@
 - **Compatibility & migration**:
   - Native **Folia** support.
   - Optional **PlaceholderAPI** integration and live performance monitoring with **Spark** (`/debug`).
-  - Migration tools from **AdvancedEnchantments** and **EcoEnchants** via MetaCore (`/metaenchants convert`).
-- **Developer API**: Exposes `MetaEnchantsApi`, `EnchantBuilder`, and `EnchantActivateEvent` to register enchantments and react to activations programmatically.
+  - Migration tools from **AdvancedEnchantments** and **EcoEnchants** via MetaCore (`/deltaenchants convert`).
+- **Developer API**: Exposes `DeltaEnchantsApi`, `EnchantBuilder`, and `EnchantActivateEvent` to register enchantments and react to activations programmatically.
 
 ---
 
@@ -56,48 +56,48 @@
 - **PlaceholderAPI** (optional)
 
 ### Installation
-1. Download `MetaCore` and `MetaEnchants`.
+1. Download `MetaCore` and `DeltaEnchants`.
 2. Place both `.jar` files in your server's `plugins/` folder.
 3. Start the server to generate the default configuration files (`config.yml`, `rarities.yml`, `types.yml`, `vanilla.yml`, `items.yml`, `enchants/`, `menus/`, `kits/`, `sets/`, `lang/`).
-4. Customize the files to your liking and run `/metaenchants reload` (newly added enchantments in the registry require a server restart).
+4. Customize the files to your liking and run `/deltaenchants reload` (newly added enchantments in the registry require a server restart).
 
 ---
 
 ## Commands
 
-Main command: `/metaenchants` (aliases: `/menchants`, `/mench`).
+Main command: `/deltaenchants` (aliases: `/denchants`, `/dench`).
 
 ### Players
 | Command | Description |
 | :--- | :--- |
-| `/metaenchants` / `menu` | Opens the interactive enchantments catalog |
-| `/metaenchants item` | Shows enchantments applicable to the held item |
-| `/metaenchants list` | Lists all loaded enchantments |
-| `/metaenchants info <enchantment>` | Displays details for an enchantment |
-| `/metaenchants descriptions` | Toggles enchantment descriptions in tooltips |
-| `/metaenchants enchanter` | Opens the Enchanter shop |
-| `/metaenchants tinkerer` | Opens the Tinkerer to trade items and books |
-| `/metaenchants alchemist` | Opens the Alchemist to combine books and dusts |
-| `/metaenchants kit [kit]` | Opens the kit menu or claims a kit |
-| `/metaenchants souls [withdraw <amount>]` | Checks souls on the held item or withdraws them into a soul gem |
+| `/deltaenchants` / `menu` | Opens the interactive enchantments catalog |
+| `/deltaenchants item` | Shows enchantments applicable to the held item |
+| `/deltaenchants list` | Lists all loaded enchantments |
+| `/deltaenchants info <enchantment>` | Displays details for an enchantment |
+| `/deltaenchants descriptions` | Toggles enchantment descriptions in tooltips |
+| `/deltaenchants enchanter` | Opens the Enchanter shop |
+| `/deltaenchants tinkerer` | Opens the Tinkerer to trade items and books |
+| `/deltaenchants alchemist` | Opens the Alchemist to combine books and dusts |
+| `/deltaenchants kit [kit]` | Opens the kit menu or claims a kit |
+| `/deltaenchants souls [withdraw <amount>]` | Checks souls on the held item or withdraws them into a soul gem |
 
 ### Administration
 | Command | Description |
 | :--- | :--- |
-| `/metaenchants give <players> <enchantment> [level]` | Gives enchanted books |
-| `/metaenchants randombook <players> [rarity]` | Gives a random enchanted book |
-| `/metaenchants giveitem <players> <id> [amount] [value]` | Gives a special item from `items.yml` |
-| `/metaenchants apply <enchantment> [level]` | Applies an enchantment to the held item |
-| `/metaenchants remove <targets> <enchantment>` | Removes an enchantment |
-| `/metaenchants open <players> [item]` | Opens the enchantments menu for other players |
-| `/metaenchants givekit <players> <kit>` | Gives a kit to players |
-| `/metaenchants resetkit <players> <kit>` | Resets a kit's cooldown for players |
-| `/metaenchants giveset <players> <set> [piece]` | Gives pieces of a custom set |
-| `/metaenchants souls set <amount>` | Sets the soul count on the held item |
-| `/metaenchants inspect` | Inspects internal data of the held item |
-| `/metaenchants convert [players]` | Converts legacy AdvancedEnchantments items |
-| `/metaenchants lastchanged` | Shows the most recently modified files |
-| `/metaenchants reload` | Reloads configuration, menus, and behaviors |
+| `/deltaenchants give <players> <enchantment> [level]` | Gives enchanted books |
+| `/deltaenchants randombook <players> [rarity]` | Gives a random enchanted book |
+| `/deltaenchants giveitem <players> <id> [amount] [value]` | Gives a special item from `items.yml` |
+| `/deltaenchants apply <enchantment> [level]` | Applies an enchantment to the held item |
+| `/deltaenchants remove <targets> <enchantment>` | Removes an enchantment |
+| `/deltaenchants open <players> [item]` | Opens the enchantments menu for other players |
+| `/deltaenchants givekit <players> <kit>` | Gives a kit to players |
+| `/deltaenchants resetkit <players> <kit>` | Resets a kit's cooldown for players |
+| `/deltaenchants giveset <players> <set> [piece]` | Gives pieces of a custom set |
+| `/deltaenchants souls set <amount>` | Sets the soul count on the held item |
+| `/deltaenchants inspect` | Inspects internal data of the held item |
+| `/deltaenchants convert [players]` | Converts legacy AdvancedEnchantments items |
+| `/deltaenchants lastchanged` | Shows the most recently modified files |
+| `/deltaenchants reload` | Reloads configuration, menus, and behaviors |
 | `/forceenchant <targets> <enchantment> [level]` | Enchants ignoring any max level limit |
 | `/debug [start\|stop\|status]` | Displays live server and Trigger Engine performance stats |
 
@@ -107,18 +107,18 @@ Main command: `/metaenchants` (aliases: `/menchants`, `/mench`).
 
 | Permission | Description | Default |
 | :--- | :--- | :---: |
-| `metaenchants.command.use` | Use `/metaenchants`, menu, list, and info | `true` |
-| `metaenchants.command.descriptions` | Toggle tooltip descriptions for yourself | `true` |
-| `metaenchants.command.souls` | View and withdraw souls from the held item | `true` |
-| `metaenchants.command.enchanter` | Open the Enchanter | `true` |
-| `metaenchants.command.tinkerer` | Open the Tinkerer | `true` |
-| `metaenchants.command.alchemist` | Open the Alchemist | `true` |
-| `metaenchants.command.kit` | Open the kit menu and claim kits | `true` |
-| `metaenchants.command.admin` | Administrative commands and reload | `op` |
-| `metaenchants.command.forceenchant` | Use `/forceenchant` | `op` |
-| `metaenchants.command.debug` | Use `/debug` | `op` |
-| `metaenchants.menu.take` | Take enchanted books directly from the menu | `op` |
-| `metaenchants.anvil.color` | Use colors when renaming items in an anvil | `op` |
+| `deltaenchants.command.use` | Use `/deltaenchants`, menu, list, and info | `true` |
+| `deltaenchants.command.descriptions` | Toggle tooltip descriptions for yourself | `true` |
+| `deltaenchants.command.souls` | View and withdraw souls from the held item | `true` |
+| `deltaenchants.command.enchanter` | Open the Enchanter | `true` |
+| `deltaenchants.command.tinkerer` | Open the Tinkerer | `true` |
+| `deltaenchants.command.alchemist` | Open the Alchemist | `true` |
+| `deltaenchants.command.kit` | Open the kit menu and claim kits | `true` |
+| `deltaenchants.command.admin` | Administrative commands and reload | `op` |
+| `deltaenchants.command.forceenchant` | Use `/forceenchant` | `op` |
+| `deltaenchants.command.debug` | Use `/debug` | `op` |
+| `deltaenchants.menu.take` | Take enchanted books directly from the menu | `op` |
+| `deltaenchants.anvil.color` | Use colors when renaming items in an anvil | `op` |
 
 ---
 

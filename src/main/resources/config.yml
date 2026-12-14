@@ -4,7 +4,7 @@
 # Each plugin has its own: this one only affects enchantments.
 passive-interval: 20
 
-# Worlds where no MetaEnchants enchantment activates. Each enchantment can
+# Worlds where no DeltaEnchants enchantment activates. Each enchantment can
 # also have its own 'disabled-worlds'.
 disabled-worlds: [ ]
 
@@ -32,7 +32,7 @@ tooltip:
     format: "<dark_gray> %line%"
     # Hide the descriptions on items with more enchantments than this (0 = never hide).
     limit: 6
-    # Players can hide descriptions for themselves with /metaenchants descriptions.
+    # Players can hide descriptions for themselves with /deltaenchants descriptions.
     player-toggle: true
   collapse:
     # Items with more enchantments than this show only the names, several per line (0 = never).
@@ -48,8 +48,8 @@ tooltip:
     - "<green>%success%% success rate"
     - "<red>%destroy%% destroy rate"
 
-# Enchanted books given by MetaEnchants: /metaenchants give, randombook,
-# the menus and triggers with 'external-item: metaenchants:...'.
+# Enchanted books given by DeltaEnchants: /deltaenchants give, randombook,
+# the menus and triggers with 'external-item: deltaenchants:...'.
 # Each rarity (rarities.yml) and each enchantment ('book' in its file) can change any of these.
 books:
   # The item that shows. It still works as an enchanted book.
@@ -70,7 +70,7 @@ apply:
   # Apply a book by picking it up and clicking it on an item in the inventory.
   drag-and-drop: true
   # Most enchantments an item can have (0 = no limit). The permission
-  # metaenchants.limit.<number> gives a player another limit.
+  # deltaenchants.limit.<number> gives a player another limit.
   max-enchants: 0
   # Whether vanilla enchantments count towards max-enchants.
   count-vanilla: true
@@ -90,27 +90,27 @@ anvil:
   cost-multiplier: 1.0
   # false: using the anvil again on the same item does not get more expensive.
   rework-penalty: true
-  # Lets players with metaenchants.anvil.color use colors like <red> when renaming.
+  # Lets players with deltaenchants.anvil.color use colors like <red> when renaming.
   color-renames: false
 
 # Items enchanted by AdvancedEnchantments, after migrating its enchantments with
 # /metacore migrate advancedenchantments and restarting.
 advancedenchantments:
-  # Turn their enchantments into MetaEnchants enchantments when players join
-  # or open an inventory. /metaenchants convert does it on demand.
+  # Turn their enchantments into DeltaEnchants enchantments when players join
+  # or open an inventory. /deltaenchants convert does it on demand.
   convert-items: false
   # Remove the enchantment names AdvancedEnchantments wrote in the lore.
   remove-lore: true
   # Where AdvancedEnchantments keeps enchantments on items. Each pattern must
   # capture the enchantment id as (?<id>...). Change them only if
-  # /metaenchants convert finds nothing on an item that has enchantments.
+  # /deltaenchants convert finds nothing on an item that has enchantments.
   keys:
     - "ae_enchantment;(?<id>[a-z0-9_-]+)"
     - "advancedenchantments:ae_enchantment[;_/]?(?<id>[a-z0-9_-]+)"
 
 # Special items (scrolls, dusts, trackers, soul gems...) are in items.yml.
 # Armor sets and custom weapons are in the sets/ folder, kits in the kits/ folder.
-# The /metaenchants menus are configured in the menus/ folder:
+# The /deltaenchants menus are configured in the menus/ folder:
 #   menus/enchants.yml      -> enchantment list
 #   menus/enchant-info.yml  -> enchantment details
 #   menus/enchanter.yml     -> the Enchanter shop
@@ -120,7 +120,7 @@ advancedenchantments:
 sets:
   enabled: true
 
-# Kits players claim with /metaenchants kit, with a cooldown and a permission each.
+# Kits players claim with /deltaenchants kit, with a cooldown and a permission each.
 kits:
   enabled: true
 
@@ -129,7 +129,7 @@ enchanter:
   enabled: true
 
 # The Tinkerer takes enchanted items and books from players and pays for them.
-# Players open it with /metaenchants tinkerer.
+# Players open it with /deltaenchants tinkerer.
 tinkerer:
   enabled: true
   title: "<dark_gray>Tinkerer"
@@ -140,13 +140,13 @@ tinkerer:
     vanilla: 10
     legendary: 60
   # What each enchanted book is traded for, by the rarity of its enchantment.
-  # Anything that can be given: metaenchants:item/<id>, metaenchants:random-book/<rarity>,
+  # Anything that can be given: deltaenchants:item/<id>, deltaenchants:random-book/<rarity>,
   # a material like EXPERIENCE_BOTTLE, or "none" to refuse books of that rarity.
   books:
-    default: "metaenchants:item/secret-dust"
+    default: "deltaenchants:item/secret-dust"
 
 # The Alchemist combines two books or two dusts into a better one.
-# Players open it with /metaenchants alchemist.
+# Players open it with /deltaenchants alchemist.
 alchemist:
   enabled: true
   title: "<dark_gray>Alchemist"
