@@ -52,7 +52,7 @@
 ### Requisitos
 - Servidor **Paper** o **Folia** `26.2+`
 - **Java 25**
-- **[MetaCore](../libs/MetaCore-1.3.0.jar)** (dependencia obligatoria)
+- **[MetaCore](https://modrinth.com/plugin/metacore-neoramm)** (dependencia obligatoria)
 - **PlaceholderAPI** (opcional)
 
 ### Instalación
